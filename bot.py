@@ -7,8 +7,9 @@ AKANE 2FA Code Bot (simple)
 
 চালানোর নিয়ম:
   1. @BotFather থেকে নতুন বট বানিয়ে TOKEN নিন
-  2. নিচে BOT_TOKEN = "..." এ টোকেন বসান (অথবা TOTP_BOT_TOKEN এনভায়রনমেন্ট ভেরিয়েবল)
-  3. python totp_bot.py
+  2. BOT_TOKEN নামে এনভায়রনমেন্ট ভেরিয়েবল সেট করুন
+     (Render হলে: Environment → BOT_TOKEN = টোকেন; লোকাল হলে: set BOT_TOKEN=টোকেন)
+  3. python bot.py
 """
 
 import base64
@@ -24,7 +25,7 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-BOT_TOKEN = os.getenv("TOTP_BOT_TOKEN", "").strip() or "PUT_YOUR_BOT_TOKEN_HERE"
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 API = "https://api.telegram.org/bot" + BOT_TOKEN
 
 WELCOME = (
@@ -127,8 +128,8 @@ def keep_alive():
 
 
 def main():
-    if "PUT_YOUR" in BOT_TOKEN:
-        print("BOT_TOKEN সেট করুন! @BotFather থেকে টোকেন নিয়ে BOT_TOKEN = \"...\" এ বসান।")
+    if not BOT_TOKEN:
+        print("BOT_TOKEN environment variable সেট করুন! Render → Environment → BOT_TOKEN = আপনার বটের টোকেন।")
         return
     keep_alive()
     print("AKANE 2FA bot running...")
