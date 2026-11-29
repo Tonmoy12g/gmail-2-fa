@@ -1,2 +1,2 @@
-requests>=2.31.0
-python-telegram-bot>=20.0
+# AKANE 2FA Code Bot — কোনো external library লাগে না (Python stdlib only)
+# Render/লোকাল দুই জায়গাতেই শুধু Python 3.8+ দিলেই চলবে।
